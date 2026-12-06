@@ -259,7 +259,7 @@
 {{-- ================================================================
      INTERACTIVE DIRECTORY EXPLORER (SEARCH + FILTER TABS)
 ================================================================ --}}
-<section class="py-4 bg-white border-bottom shadow-sm sticky-top" style="top:70px; z-index:100;">
+<section class="py-4 bg-white border-bottom shadow-sm">
     <div class="container">
         <div class="row g-3 align-items-center">
             {{-- Quick Search Input --}}

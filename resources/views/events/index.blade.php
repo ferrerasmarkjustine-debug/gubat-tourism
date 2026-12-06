@@ -6,7 +6,7 @@
      PAGE HERO
 ================================================================ --}}
 <section class="position-relative text-white overflow-hidden d-flex align-items-center"
-         style="min-height: 420px; background: linear-gradient(135deg, #072e54 0%, #0a5275 45%, #0f766e 80%, #15803d 100%);">
+         style="min-height: 420px; background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 45%, #7e22ce 80%, #be185d 100%);">
 
     {{-- Decorative wave divider --}}
     <div class="position-absolute bottom-0 start-0 w-100 overflow-hidden" style="height: 60px; z-index: 2; transform: translateY(1px);">
@@ -17,8 +17,8 @@
     </div>
 
     {{-- Floating ambient glow circles --}}
-    <div class="position-absolute" style="width:360px;height:360px;background:rgba(255,193,7,0.08);border-radius:50%;top:-100px;right:-40px;filter:blur(40px);"></div>
-    <div class="position-absolute" style="width:260px;height:260px;background:rgba(20,184,166,0.12);border-radius:50%;bottom:-50px;left:5%;filter:blur(40px);"></div>
+    <div class="position-absolute" style="width:360px;height:360px;background:rgba(236,72,153,0.14);border-radius:50%;top:-100px;right:-40px;filter:blur(40px);"></div>
+    <div class="position-absolute" style="width:260px;height:260px;background:rgba(129,140,248,0.16);border-radius:50%;bottom:-50px;left:5%;filter:blur(40px);"></div>
 
     <div class="container position-relative py-5" style="z-index:3;">
         <div class="row align-items-center">

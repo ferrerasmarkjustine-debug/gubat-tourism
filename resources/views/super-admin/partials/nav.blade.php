@@ -79,12 +79,19 @@
 }
 
 #lgu-admin-navbar .navbar-nav {
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
 }
 
 #lgu-admin-navbar .nav-link {
-    padding: 0.45rem 0.85rem !important;
-    font-size: 0.9rem !important;
+    padding: 0.42rem 0.7rem !important;
+    font-size: 0.86rem !important;
+}
+
+@media (min-width: 1400px) {
+    #lgu-admin-navbar .nav-link {
+        padding: 0.45rem 0.82rem !important;
+        font-size: 0.89rem !important;
+    }
 }
 
 /* ==========================================================================
@@ -192,7 +199,7 @@
                 </div>
                 <div class="lh-sm">
                     <div class="fw-bold text-dark fs-6 mb-0">LGU Admin Portal <i class="bi bi-chevron-down" style="font-size:.65rem;"></i></div>
-                    <div class="text-muted" style="font-size: 0.72rem;">Municipality of Gubat Tourism Office</div>
+                    <div class="text-muted d-none d-xxl-block" style="font-size: 0.72rem;">Municipality of Gubat Tourism Office</div>
                 </div>
             </a>
             <div class="css-dropdown-menu">
@@ -221,12 +228,12 @@
         </div>
 
         {{-- Global Search Trigger (Desktop) --}}
-        <div class="d-none d-md-flex align-items-center ms-3">
-            <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-2 text-muted fw-normal shadow-sm"
+        <div class="d-none d-md-flex align-items-center ms-2 ms-xxl-3">
+            <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 px-xxl-3 py-1.5 d-inline-flex align-items-center gap-1 gap-xxl-2 text-muted fw-normal shadow-sm"
                     id="globalQuickSearchTrigger" onclick="openGlobalSearchModal()" title="Search anything across LGU portal (Ctrl + K)">
                 <i class="bi bi-search text-primary"></i>
-                <span style="font-size: 0.85rem;">Quick Search...</span>
-                <kbd class="bg-white border text-secondary px-1.5 py-0.5 rounded shadow-xs" style="font-size: 0.68rem; font-family: monospace;">Ctrl K</kbd>
+                <span style="font-size: 0.83rem;"><span class="d-none d-xxl-inline">Quick </span>Search<span class="d-none d-xxl-inline">...</span></span>
+                <kbd class="bg-white border text-secondary px-1.5 py-0.5 rounded shadow-xs" style="font-size: 0.66rem; font-family: monospace;">Ctrl K</kbd>
             </button>
         </div>
 
@@ -281,36 +288,39 @@
                     </a>
                 </li>
 
-                {{-- Destinations --}}
-                <li class="nav-item">
-                    <a href="{{ route('admin.destinations') }}"
-                       class="nav-link px-3 py-2 rounded-pill fw-semibold {{ request()->routeIs('admin.destinations*') ? 'bg-primary text-white' : 'text-dark' }}"
-                       id="nav-destinations">
-                        <i class="bi bi-geo-alt-fill me-1"></i> Destinations
-                    </a>
-                </li>
-
-                {{-- Events & Announcements --}}
-                <li class="nav-item">
-                    <a href="{{ route('admin.events.index') }}"
-                       class="nav-link px-3 py-2 rounded-pill fw-semibold {{ request()->routeIs('admin.events*') || request()->routeIs('admin.announcements*') ? 'bg-primary text-white' : 'text-dark' }}"
-                       id="nav-admin-events">
-                        <i class="bi bi-calendar-event me-1"></i> Events &amp; News
-                    </a>
-                </li>
-
-                {{-- Crafts & Livelihood --}}
-                <li class="nav-item">
-                    <a href="{{ route('admin.crafts.index') }}"
-                       class="nav-link px-3 py-2 rounded-pill fw-semibold {{ request()->routeIs('admin.crafts*') ? 'bg-primary text-white' : 'text-dark' }}"
-                       id="nav-admin-crafts">
-                        <i class="bi bi-tools me-1"></i> Crafts
-                    </a>
+                {{-- Content & Directory Dropdown (Destinations, Events & News, Crafts) --}}
+                @php
+                    $isContentActive = request()->routeIs('admin.destinations*')
+                        || request()->routeIs('admin.events*')
+                        || request()->routeIs('admin.announcements*')
+                        || request()->routeIs('admin.crafts*');
+                @endphp
+                <li class="nav-item nav-css-dropdown">
+                    <span tabindex="0"
+                          class="nav-link rounded-pill fw-semibold {{ $isContentActive ? 'bg-primary text-white' : 'text-dark' }}"
+                          style="cursor:pointer; user-select:none;">
+                        <i class="bi bi-collection-fill me-1"></i> Content <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+                    </span>
+                    <div class="nav-css-dropdown-menu">
+                        <a href="{{ route('admin.destinations') }}" id="nav-destinations"
+                           class="{{ request()->routeIs('admin.destinations*') ? 'text-primary bg-light' : '' }}">
+                            <i class="bi bi-geo-alt-fill me-2 text-primary"></i> Destinations
+                        </a>
+                        <a href="{{ route('admin.events.index') }}" id="nav-admin-events"
+                           class="{{ request()->routeIs('admin.events*') || request()->routeIs('admin.announcements*') ? 'text-primary bg-light' : '' }}">
+                            <i class="bi bi-calendar-event me-2 text-info"></i> Events &amp; News
+                        </a>
+                        <a href="{{ route('admin.crafts.index') }}" id="nav-admin-crafts"
+                           class="{{ request()->routeIs('admin.crafts*') ? 'text-primary bg-light' : '' }}">
+                            <i class="bi bi-tools me-2 text-warning"></i> Crafts
+                        </a>
+                    </div>
                 </li>
 
                 {{-- Resort Admins — CSS-only hover dropdown --}}
                 <li class="nav-item nav-css-dropdown">
-                    <span class="nav-link px-3 py-2 rounded-pill fw-semibold {{ request()->routeIs('admin.resort-admins.*') ? 'bg-primary text-white' : 'text-dark' }}"
+                    <span tabindex="0"
+                          class="nav-link rounded-pill fw-semibold {{ request()->routeIs('admin.resort-admins.*') ? 'bg-primary text-white' : 'text-dark' }}"
                           style="cursor:pointer; user-select:none;">
                         <i class="bi bi-people-fill me-1"></i> Resort Admins <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
                     </span>
@@ -327,7 +337,7 @@
                 {{-- Reservations --}}
                 <li class="nav-item">
                     <a href="{{ route('admin.reservations') }}"
-                       class="nav-link px-3 py-2 rounded-pill fw-semibold {{ request()->routeIs('admin.reservations') ? 'bg-primary text-white' : 'text-dark' }}"
+                       class="nav-link rounded-pill fw-semibold {{ request()->routeIs('admin.reservations') ? 'bg-primary text-white' : 'text-dark' }}"
                        id="nav-reservations">
                         <i class="bi bi-calendar-check me-1"></i> Reservations
                     </a>
@@ -336,15 +346,15 @@
                 {{-- Back to Website --}}
                 <li class="nav-item">
                     <a href="{{ route('home') }}"
-                       class="nav-link px-3 py-2 rounded-pill fw-semibold text-dark"
+                       class="nav-link rounded-pill fw-semibold text-dark"
                        id="nav-back-to-site"
                        title="Return to public website">
-                        <i class="bi bi-arrow-left-circle me-1"></i> Back to Website
+                        <i class="bi bi-arrow-left-circle me-1"></i> <span class="d-none d-xxl-inline">Back to Website</span><span class="d-xxl-none">Site</span>
                     </a>
                 </li>
 
                 {{-- Logout — plain form submit, zero JS --}}
-                <li class="nav-item ms-lg-2">
+                <li class="nav-item ms-lg-1">
                     <form method="POST" action="{{ route('logout') }}" id="lgu-admin-logout-form">
                         @csrf
                         <button type="submit" id="btn-logout"

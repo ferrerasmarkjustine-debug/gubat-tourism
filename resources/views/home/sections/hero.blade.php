@@ -11,7 +11,7 @@
     <div class="container position-relative py-5" style="z-index: 3;">
         <div class="row align-items-center g-5">
             <div class="col-lg-8 text-center text-lg-start">
-                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 shadow-sm tracking-wider animate-float" style="font-size: 0.85rem;">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 shadow-sm tracking-wider" style="font-size: 0.85rem;">
                     <i class="bi bi-star-fill me-1"></i> Ride the Wild Pacific Waves
                 </span>
                 
@@ -36,8 +36,8 @@
             
             <!-- Right Side: Bayan ng Gubat Seal / Logo -->
             <div class="col-lg-4 text-center d-flex justify-content-center justify-content-lg-end">
-                <div class="p-4 rounded-4 animate-float text-center" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 15px 35px rgba(0,0,0,0.3); max-width: 300px;">
-                    <img src="{{ asset('images/gubat_logo.png') }}" alt="Bayan ng Gubat Seal" class="img-fluid rounded-circle shadow mb-3" style="width: 165px; height: 165px; object-fit: contain; background: #ffffff; padding: 4px; border: 3px solid #ffc107;">
+                <div class="p-4 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 15px 35px rgba(0,0,0,0.3); max-width: 300px;">
+                    <img src="{{ asset('images/gubat_logo.png') . '?v=2' }}" alt="Bayan ng Gubat Seal" class="img-fluid rounded-circle shadow mb-3" style="width: 165px; height: 165px; object-fit: contain; background: #ffffff; padding: 4px; border: 3px solid #ffc107;">
                     <h5 class="fw-bold text-white mb-1 font-outfit" style="text-shadow: 0 2px 6px rgba(0,0,0,0.6); letter-spacing: 0.5px;">Bayan ng Gubat</h5>
                     <p class="text-warning small mb-0 fw-semibold text-uppercase tracking-wider" style="text-shadow: 0 1px 4px rgba(0,0,0,0.6);">Lalawigan ng Sorsogon</p>
                     <span class="badge bg-dark bg-opacity-50 text-white rounded-pill px-3 py-1 mt-2 small border border-white-10">
