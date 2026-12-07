@@ -25,7 +25,9 @@
         {{ $slot ?? '' }}
     </main>
 
-    @include('partials.footer')
+    @unless(request()->routeIs('booking.*') || View::hasSection('hide_footer'))
+        @include('partials.footer')
+    @endunless
 
 </body>
 </html>

@@ -1,8 +1,7 @@
-@extends('layouts.guest')
+@extends('layouts.admin')
 
 @section('content')
-<div class="bg-light pb-5">
-    @include('super-admin.partials.nav')
+<div class="pb-5">
 
     <div class="container">
         <!-- Page Header -->
@@ -10,8 +9,9 @@
             <div>
                 <h2 class="fw-bold mb-1" style="color: var(--primary-color);">Overview & Statistics</h2>
                 <p class="text-muted mb-0">Monitor tourism resorts and resort administrative accounts across Gubat.</p>
+                <small class="text-muted">Signed in as <strong>{{ auth()->user()->name }}</strong></small>
             </div>
-            <div class="mt-3 mt-md-0">
+            <div class="mt-3 mt-md-0 d-flex gap-2 align-items-center">
                 <a href="{{ route('admin.resort-admins.create') }}" class="btn btn-tourism-primary px-4 py-2 rounded-pill shadow-sm text-white fw-semibold" style="background: var(--primary-color);">
                     <i class="bi bi-person-plus-fill me-2"></i> Add Resort Admin
                 </a>

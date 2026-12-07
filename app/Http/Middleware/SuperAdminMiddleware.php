@@ -29,10 +29,15 @@ class SuperAdminMiddleware
             ]);
         }
 
-        if (!$user->isSuperAdmin()) {
-            abort(403, 'Unauthorized access. Only LGU Super Admins are allowed to access this page.');
+        if (!$user->isLguAdmin()) {
+            abort(403, 'Unauthorized access. Only LGU Admins are allowed to access this page.');
         }
 
-        return $next($request);
+        $response = $next($request);
+
+        // Prevent browser back-button caching of protected admin content after logout
+        return $response->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
+                        ->header('Pragma', 'no-cache')
+                        ->header('Expires', 'Sat, 01 Jan 2000 00:00:00 GMT');
     }
 }
