@@ -10,7 +10,7 @@ Follow these steps after cloning or pulling the repository so you get the full a
 
 ### 1. Clone / Pull the Latest Code
 ```bash
-git clone <your-github-repo-url>
+git clone <https://github.com/ferrerasmarkjustine-debug/gubat-tourism.git>
 cd gubat-tourism
 # Or if you already cloned it:
 git pull origin new-code-backup

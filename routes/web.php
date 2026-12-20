@@ -38,6 +38,7 @@ Route::get('/booking/{booking}/success', [BookingController::class, 'success'])-
 
 
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\LguAdminController;
 use App\Http\Controllers\SuperAdmin\ResortAdminController;
 use App\Http\Controllers\SuperAdmin\ResortController as SuperAdminResortController;
 use App\Http\Controllers\SuperAdmin\DestinationController as SuperAdminDestinationController;
@@ -129,6 +130,14 @@ Route::middleware(['auth', 'super_admin'])->prefix('super-admin')->name('admin.'
     Route::get('/resort-admins/{user}/edit', [ResortAdminController::class, 'edit'])->name('resort-admins.edit');
     Route::put('/resort-admins/{user}', [ResortAdminController::class, 'update'])->name('resort-admins.update');
     Route::patch('/resort-admins/{user}/toggle-status', [ResortAdminController::class, 'toggleStatus'])->name('resort-admins.toggle-status');
+
+    // LGU / Super Admin Management
+    Route::get('/lgu-admins', [LguAdminController::class, 'index'])->name('lgu-admins.index');
+    Route::get('/lgu-admins/create', [LguAdminController::class, 'create'])->name('lgu-admins.create');
+    Route::post('/lgu-admins', [LguAdminController::class, 'store'])->name('lgu-admins.store');
+    Route::get('/lgu-admins/{user}/edit', [LguAdminController::class, 'edit'])->name('lgu-admins.edit');
+    Route::put('/lgu-admins/{user}', [LguAdminController::class, 'update'])->name('lgu-admins.update');
+    Route::patch('/lgu-admins/{user}/toggle-status', [LguAdminController::class, 'toggleStatus'])->name('lgu-admins.toggle-status');
 });
 
 require __DIR__.'/auth.php';

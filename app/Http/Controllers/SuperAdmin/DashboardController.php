@@ -172,8 +172,8 @@ class DashboardController extends Controller
                 ];
             });
 
-        // 6. Resort Admins
-        $admins = User::where('role', 'resort_admin')
+        // 6. Admins (Resort Admins & LGU/Super Admins)
+        $admins = User::whereIn('role', ['resort_admin', 'lgu_admin', 'super_admin'])
             ->with('resort')
             ->where(function ($query) use ($q) {
                 $query->where('name', 'like', "%{$q}%")
@@ -183,17 +183,18 @@ class DashboardController extends Controller
                           $r->where('name', 'like', "%{$q}%");
                       });
             })
-            ->limit(5)
+            ->limit(6)
             ->get()
             ->map(function ($u) {
+                $isLgu = $u->isLguAdmin();
                 return [
                     'id' => $u->id,
                     'title' => $u->name,
-                    'subtitle' => $u->email . ($u->resort ? ' • ' . $u->resort->name : ' • No assigned resort'),
+                    'subtitle' => $u->email . ($isLgu ? ' • LGU / Super Admin' : ($u->resort ? ' • ' . $u->resort->name : ' • No assigned resort')),
                     'image' => null,
-                    'badge' => $u->is_active ? 'Active' : 'Inactive',
-                    'badge_class' => $u->is_active ? 'bg-success' : 'bg-danger',
-                    'url' => route('admin.resort-admins.edit', $u->id),
+                    'badge' => $u->is_active ? ($isLgu ? 'LGU Active' : 'Active') : 'Inactive',
+                    'badge_class' => $u->is_active ? ($isLgu ? 'bg-primary' : 'bg-success') : 'bg-danger',
+                    'url' => $isLgu ? route('admin.lgu-admins.edit', $u->id) : route('admin.resort-admins.edit', $u->id),
                 ];
             });
 
