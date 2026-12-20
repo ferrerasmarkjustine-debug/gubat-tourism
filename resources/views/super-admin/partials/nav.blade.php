@@ -215,6 +215,9 @@
                 <a class="dd-item" href="{{ route('admin.resort-admins.create') }}" id="dropdown-create-resort-admin">
                     <i class="bi bi-person-plus-fill text-success me-2"></i> Add Resort Admin
                 </a>
+                <a class="dd-item" href="{{ route('admin.lgu-admins.create') }}" id="dropdown-create-lgu-admin">
+                    <i class="bi bi-shield-plus text-primary me-2"></i> Add LGU Admin
+                </a>
                 <hr>
                 <form method="POST" action="{{ route('logout') }}" id="lgu-logout-form-brand">
                     @csrf
@@ -317,19 +320,33 @@
                     </div>
                 </li>
 
-                {{-- Resort Admins — CSS-only hover dropdown --}}
+                {{-- Admins (Resort Admins & LGU Admins) — CSS-only hover dropdown --}}
+                @php
+                    $isAdminsActive = request()->routeIs('admin.resort-admins.*') || request()->routeIs('admin.lgu-admins.*');
+                @endphp
                 <li class="nav-item nav-css-dropdown">
                     <span tabindex="0"
-                          class="nav-link rounded-pill fw-semibold {{ request()->routeIs('admin.resort-admins.*') ? 'bg-primary text-white' : 'text-dark' }}"
+                          class="nav-link rounded-pill fw-semibold {{ $isAdminsActive ? 'bg-primary text-white' : 'text-dark' }}"
                           style="cursor:pointer; user-select:none;">
-                        <i class="bi bi-people-fill me-1"></i> Resort Admins <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+                        <i class="bi bi-people-fill me-1"></i> Admins <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
                     </span>
                     <div class="nav-css-dropdown-menu">
-                        <a href="{{ route('admin.resort-admins.index') }}" id="nav-resort-admins-list">
+                        <a href="{{ route('admin.resort-admins.index') }}" id="nav-resort-admins-list"
+                           class="{{ request()->routeIs('admin.resort-admins.index') || request()->routeIs('admin.resort-admins.edit') ? 'text-primary bg-light' : '' }}">
                             <i class="bi bi-list-ul me-2 text-primary"></i> View Resort Admins
                         </a>
-                        <a href="{{ route('admin.resort-admins.create') }}" id="nav-resort-admins-create">
+                        <a href="{{ route('admin.resort-admins.create') }}" id="nav-resort-admins-create"
+                           class="{{ request()->routeIs('admin.resort-admins.create') ? 'text-primary bg-light' : '' }}">
                             <i class="bi bi-person-plus-fill me-2 text-success"></i> Add Resort Admin
+                        </a>
+                        <hr class="my-1 border-secondary-subtle">
+                        <a href="{{ route('admin.lgu-admins.index') }}" id="nav-lgu-admins-list"
+                           class="{{ request()->routeIs('admin.lgu-admins.index') || request()->routeIs('admin.lgu-admins.edit') ? 'text-primary bg-light' : '' }}">
+                            <i class="bi bi-shield-lock-fill me-2 text-primary"></i> View LGU Admins
+                        </a>
+                        <a href="{{ route('admin.lgu-admins.create') }}" id="nav-lgu-admins-create"
+                           class="{{ request()->routeIs('admin.lgu-admins.create') ? 'text-primary bg-light' : '' }}">
+                            <i class="bi bi-shield-plus me-2 text-success"></i> Add LGU Admin
                         </a>
                     </div>
                 </li>
